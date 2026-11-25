@@ -1,0 +1,103 @@
+/* Christmas (the owner, 5 Nov 2026): on from 5 November to 26 December by the date in South Africa (shared/season.ts),
+   on staff pages only. It is Puriflow Ops v204's Christmas look, with Ops' colours and sizes (the owner: "reference
+   Puriflow Ops … apply the exact same themings, dimensions and widths"):
+     the menu — red marks where you are (a deep cranberry entry, a red edge, white words, a gold icon), pine green
+                answers the pointer and the press, gold sets the section headings; the pack's garland along its top
+                edge and its snow at the foot of the list (components/Season.tsx);
+     the page — a restrained pine green on what answers a press (the focus ring, a plain button under the pointer),
+                the red, gold and green as a thin line under the top bar. Primary buttons keep the brand colour and
+                every status keeps its own: only the interaction is festive;
+     the dashboard — the Cross banner, filling the banner edge to edge.
+   Sign-in keeps its usual look, as in Ops. Every pair is Ops' own, measured there (WCAG): words 12.5 : 1 on the
+   selected entry and 13 : 1 on the green, the gold icon 7.8 : 1, the headings 8.1 : 1, the green 5.3 : 1 on white. */
+
+:root[data-season="christmas"] {
+  /* Ops' XMAS_NAV (the menu is navy in both themes, so one set serves both) */
+  --xmas-nav-bg: #5b1f2d; --xmas-nav-bar: #e4505c; --xmas-nav-icon: #f2c66d;
+  --xmas-nav-hover: rgba(52, 160, 103, 0.2); --xmas-nav-press: rgba(52, 160, 103, 0.32); --xmas-nav-hover-icon: #8edcb0;
+  --xmas-nav-heading: #cdb57a; --xmas-nav-focus: #5cc98a;
+  /* Ops' XMAS_UI, light */
+  --xmas-green: #1f7a4d; --xmas-tint: #eaf6ef; --xmas-green-text: #1f6b43; --xmas-red: #c42f3f; --xmas-gold: #b8892e;
+  --xmas-ring: rgba(31, 122, 77, 0.22); --xmas-line-opacity: 0.7;
+  --focus: var(--xmas-green);
+}
+:root[data-season="christmas"][data-theme="dark"] {
+  --xmas-green: #5cc98a; --xmas-tint: #14382b; --xmas-green-text: #a9e5c2; --xmas-red: #f06a72; --xmas-gold: #e9c46a;
+  --xmas-ring: rgba(92, 201, 138, 0.26); --xmas-line-opacity: 0.8;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season="christmas"]:not([data-theme="light"]) {
+    --xmas-green: #5cc98a; --xmas-tint: #14382b; --xmas-green-text: #a9e5c2; --xmas-red: #f06a72; --xmas-gold: #e9c46a;
+    --xmas-ring: rgba(92, 201, 138, 0.26); --xmas-line-opacity: 0.8;
+  }
+}
+
+/* ── The page: what answers a press ── */
+:root[data-season="christmas"] .btn:not(.btn-primary):not(.btn-danger):not(:disabled):hover {
+  border-color: var(--xmas-green); color: var(--xmas-green-text); background: var(--xmas-tint);
+}
+:root[data-season="christmas"] .btn-primary:not(:disabled):hover { box-shadow: 0 0 0 3px var(--xmas-ring); }
+:root[data-season="christmas"] .btn:not(:disabled):active { box-shadow: 0 0 0 3px var(--xmas-ring); }
+:root[data-season="christmas"] .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+  opacity: var(--xmas-line-opacity);
+}
+
+/* ── The menu ── */
+:root[data-season="christmas"] .side :focus-visible { outline-color: var(--xmas-nav-focus); }
+:root[data-season="christmas"] .nav-item:not([aria-current="page"]):hover { background: var(--xmas-nav-hover); color: #fff; }
+:root[data-season="christmas"] .nav-item:not([aria-current="page"]):hover svg { color: var(--xmas-nav-hover-icon); }
+:root[data-season="christmas"] .nav-item:not([aria-current="page"]):active { background: var(--xmas-nav-press); }
+:root[data-season="christmas"] .nav-item[aria-current="page"] { background: var(--xmas-nav-bg); color: #fff; }
+:root[data-season="christmas"] .nav-item[aria-current="page"]:hover { filter: brightness(1.08); }
+:root[data-season="christmas"] .nav-item[aria-current="page"]::before { background: var(--xmas-nav-bar); }
+:root[data-season="christmas"] .nav-item[aria-current="page"] svg { color: var(--xmas-nav-icon); }
+:root[data-season="christmas"] .side-group { color: var(--xmas-nav-heading); opacity: 1; }
+:root[data-season="christmas"] .icon-btn-side:hover { background: var(--xmas-nav-hover); color: #fff; }
+
+/* the garland: exactly half its pixels (476 × 40 at 238 × 20), flush with the menu's top edge, room below it before
+   the logo (Ops: the brand's top padding goes from 20 to 6, its bottom from 16 to 10) */
+.xmas-menu-top { height: 20px; flex-shrink: 0; overflow: hidden; pointer-events: none; display: flex; justify-content: center; }
+.xmas-menu-top img { display: block; width: 238px; height: 20px; max-width: none; }
+:root[data-season="christmas"] .side-brand { padding-top: 6px; padding-bottom: 10px; }
+/* the snow: only its bottom 78 px (the picture's top 58% is clear canvas), at the foot of the list, shown by
+   SeasonMenuFrame only when all of it fits below the last entry */
+.xmas-menu-frame { display: grid; grid-template-rows: 1fr auto; min-height: 100%; }
+.xmas-menu-entries { align-self: start; }
+.xmas-menu-foot { margin: 6px -10px -10px; height: 78px; overflow: hidden; pointer-events: none; }
+.xmas-menu-foot img { display: block; width: 238px; height: 180px; max-width: none; margin: -102px auto 0; }
+@media (max-width: 1180px) and (min-width: 761px) {
+  /* the tablet's icon rail is narrower than the pictures: they come back when the menu opens */
+  .side:not([data-open="true"]) .xmas-menu-top, .side:not([data-open="true"]) .xmas-menu-foot { display: none; }
+  :root[data-season="christmas"] .side:not([data-open="true"]) .side-brand { padding: 16px 0 12px; }
+  :root[data-season="christmas"] .side[data-open="true"] .side-brand { padding: 6px 18px 10px; }
+}
+
+/* ── Dashboard: the Cross banner, filling the banner edge to edge at its own shape (the owner: "the image needs to go
+   all the way … fill the whole space"): never cut, stretched or squashed, and no backdrop beside it ── */
+.xmas-greeting { margin-bottom: 14px; }
+.xmas-frame {
+  overflow: hidden; border-radius: 16px; aspect-ratio: 2000 / 667;
+  border: 1px solid rgba(16, 48, 90, 0.1); box-shadow: 0 10px 28px rgba(8, 24, 44, 0.22);
+}
+.xmas-frame img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+@media (max-width: 599px) { .xmas-frame { border-radius: 12px; } }
+/* under the picture, never on it: where Ops puts the greetings' controls */
+.xmas-controls { display: flex; justify-content: flex-end; margin-top: 6px; }
+.xmas-ctl {
+  width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  cursor: pointer; background: var(--surface); color: var(--text-mid); border: 1px solid var(--line);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.xmas-ctl:hover { border-color: var(--xmas-green); color: var(--xmas-green-text); background: var(--xmas-tint); }
+@media (max-width: 640px) { .xmas-ctl { width: 26px; height: 26px; } }
+@keyframes xmas-in { from { opacity: 0; } to { opacity: 1; } }
+.xmas-in { animation: xmas-in 320ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .xmas-in { animation: none; } }
+@media print { .xmas-greeting { display: none; } }
+/* by night: the frame's edge as Ops draws it by night */
+:root[data-theme="dark"] .xmas-frame { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .xmas-frame { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+}

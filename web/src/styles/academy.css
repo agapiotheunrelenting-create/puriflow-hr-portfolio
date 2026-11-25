@@ -1,0 +1,54 @@
+/* Puriflow Academy section */
+.academy-how { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; }
+.academy-how > svg { color: var(--brand); flex-shrink: 0; margin-top: 2px; }
+.academy-how ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--text-mid); }
+.academy-how b { color: var(--ink); }
+.academy-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 760px) { .academy-tiles { grid-template-columns: 1fr 1fr; } }
+.academy-tile { cursor: pointer; text-align: left; font: inherit; width: 100%; }
+.academy-tile.on { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.academy-filters { flex-wrap: wrap; gap: 10px; }
+.academy-filters .seg { overflow-x: auto; max-width: 100%; }
+.academy-filters .seg button { white-space: nowrap; }
+.academy-list { display: grid; }
+.academy-row {
+  display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(170px, 1fr) minmax(170px, 1.2fr) auto;
+  gap: 8px 18px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line-soft); font-size: 13.5px;
+}
+.academy-row .who, .academy-row .num, .academy-row .prog { min-width: 0; display: grid; gap: 3px; justify-items: start; }
+.academy-row .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.academy-number {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; font-size: 13.5px; letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink); cursor: pointer;
+}
+.academy-number:hover { border-color: var(--brand); }
+.academy-progress { display: grid; gap: 4px; width: 100%; max-width: 260px; }
+.academy-msg { background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 9px; padding: 12px 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+@media (max-width: 900px) {
+  .academy-row { grid-template-columns: 1fr 1fr; }
+  .academy-row .prog { grid-column: 1 / -1; }
+  .academy-row .acts { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 520px) {
+  .academy-row { grid-template-columns: 1fr; padding: 14px; }
+  .academy-row .acts .btn { flex: 1; }
+}
+.academy-rewards { padding: 0; }
+.academy-reward {
+  display: grid; grid-template-columns: minmax(160px, 1fr) minmax(170px, 1fr) auto;
+  gap: 8px 18px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line-soft); font-size: 13.5px;
+}
+.academy-reward .who, .academy-reward .what { min-width: 0; display: grid; gap: 3px; }
+.academy-reward .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.academy-reward .acts .badge { white-space: normal; }
+@media (max-width: 620px) {
+  .academy-reward { grid-template-columns: 1fr; padding: 12px 14px; }
+  .academy-reward .acts { justify-content: flex-start; }
+}
+
+/* Proving Ground sign-off: one tickable row per point */
+.proving-points { display: grid; gap: 8px; }
+.proving-point { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; line-height: 1.45; }
+.proving-point input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--brand); }
+.proving-point:has(input:checked) { border-color: var(--good-bd); background: var(--good-bg); }

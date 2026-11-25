@@ -1,0 +1,63 @@
+/* Prepare for signing (signing/Prepare.tsx): the pages with their boxes, a panel for the box chosen, the documents of
+   a bulk send as tabs. Who fills a box shows in its colour: the employee blue, a witness violet, HR green. */
+.prep { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.prep-docs { display: flex; gap: 6px; flex-wrap: wrap; }
+.prep-doc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.prep-doc.is-on { border-color: var(--brand); background: var(--brand-softer); }
+.prep-doc b { color: var(--text-dim); }
+.prep-left { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--warn-bg); color: var(--warn-fg); font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; }
+.prep-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.prep-placing { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--brand-softer); font-weight: 600; font-size: 13.5px; width: 100%; justify-content: space-between; }
+.prep-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; min-height: 0; }
+.prep-pages { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; background: var(--surface-2, var(--bg)); border-radius: 10px; max-height: calc(100dvh - 260px); overflow: auto; }
+.prep-page { position: relative; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18); flex-shrink: 0; touch-action: pan-y; }
+.prep-page canvas { display: block; }
+.prep-page.is-placing { cursor: crosshair; }
+.prep-box { position: absolute; border: 1.5px dashed currentColor; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); cursor: move; touch-action: none; overflow: hidden; display: flex; align-items: center; padding: 0 4px; user-select: none; }
+.prep-box span { font: 600 11px/1.1 system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #0f1f3d; }
+.prep-box img { max-width: 100%; max-height: 100%; margin: auto; pointer-events: none; }
+.prep-box.who-her { color: #2563eb; }
+.prep-box.who-witness { color: #7c3aed; }
+.prep-box.who-me { color: #15803d; }
+.prep-box.is-fixed { border-style: solid; cursor: default; opacity: 0.8; }
+.prep-box.is-on { border-style: solid; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 35%, transparent); }
+.prep-resize { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; background: currentColor; border-radius: 2px; cursor: nwse-resize; touch-action: none; }
+.prep-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prep-edit, .prep-list { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.prep-who { display: flex; gap: 6px; flex-wrap: wrap; }
+.prep-sig { max-height: 40px; max-width: 160px; background: #fff; border-radius: 4px; padding: 2px; }
+.prep-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-soft); border-left: 4px solid currentColor; border-radius: 8px; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--text); }
+.prep-item.who-her { border-left-color: #2563eb; }
+.prep-item.who-witness { border-left-color: #7c3aed; }
+.prep-item.who-me { border-left-color: #15803d; }
+.prep-item small { color: var(--text-dim); }
+.prep-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sig-pad { width: 100%; height: 200px; background: #fff; border: 1px solid var(--line); border-radius: 10px; touch-action: none; display: block; }
+
+/* a phone: the panel goes under the pages */
+@media (max-width: 760px) {
+  .prep-body { grid-template-columns: 1fr; }
+  .prep-pages { max-height: 60dvh; padding: 6px; }
+}
+.prep-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--brand); border-radius: 10px; background: var(--brand-softer, var(--surface)); font-size: 13.5px; }
+.prep-card > span:first-child { font-weight: 600; }
+.prep-recall { align-self: flex-start; }
+
+/* who fills a box: the one chosen stands out (the owner, 22 Nov 2026: it wasn't clear which was on) */
+.prep-who .chip-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.prep-who .chip-btn:hover { border-color: var(--brand); }
+.prep-who .chip-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.prep-who .chip-btn.on::before { content: "✓ "; }
+.prep-filler { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: var(--surface-2, var(--bg)); font-size: 13px; }
+.prep-box.is-fixed { cursor: pointer; }
+.prep-box.is-omit { color: #64748b; background: repeating-linear-gradient(135deg, #f1f5f9 0 6px, #e2e8f0 6px 12px); }
+
+/* the signature: drawn, or typed in one of the cursive styles */
+.sig-mode { margin-bottom: 10px; }
+.sig-typed { display: flex; flex-direction: column; gap: 10px; }
+.sig-styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.sig-style { height: 64px; padding: 6px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; display: grid; place-items: center; }
+.sig-style img { max-width: 100%; max-height: 100%; }
+.sig-style.on { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent); }
+.sig-pad[hidden] { display: none; }
+.sig-styles .sig-style.on { background: #e8f3fb; border-color: var(--brand); }

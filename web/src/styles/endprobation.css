@@ -1,0 +1,38 @@
+/* End Probation Early: everything on one screen (the attendance on the left, the breakdown beside it) */
+.ep { display: flex; flex-direction: column; gap: 14px; padding: 14px 20px 18px; }
+.ep-facts { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--text-dim); font-size: 13px; }
+.ep-facts span + span::before { content: "·"; margin-right: 14px; color: var(--line); }
+.ep-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.ep-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.ep-row .field { max-width: 220px; margin: 0; }
+.ep-table { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 8px; }
+.ep-table .tbl { margin: 0; width: 100%; min-width: 640px; }
+.ep-table th, .ep-table td { padding: 5px 6px; white-space: nowrap; vertical-align: middle; }
+.ep-table .num { text-align: right; }
+.ep-table tr.ep-off td { color: var(--text-dim); background: var(--surface-2); }
+.ep-time { width: 100px; padding: 4px 4px; }
+.ep-break { display: inline-flex; align-items: center; gap: 5px; }
+.ep-min { width: 54px; padding: 4px 4px; }
+.ep-note { width: 100%; min-width: 90px; padding: 4px 6px; }
+.ep-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ep-two .field { margin: 0; }
+.ep-other { display: flex; flex-direction: column; gap: 6px; }
+.ep-line { display: grid; grid-template-columns: 1fr 120px auto; gap: 6px; }
+.ep-sum { position: sticky; top: 0; display: flex; flex-direction: column; gap: 10px; }
+.ep-rate { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.ep-rate span { color: var(--text-dim); }
+.ep-lines { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 0; font-size: 13.5px; }
+.ep-lines dt { color: var(--text-dim); }
+.ep-lines dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.ep-lines .ep-total { padding-top: 6px; border-top: 1px solid var(--line-soft); font-weight: 600; color: var(--text); }
+.ep-lines .ep-net { padding-top: 6px; border-top: 2px solid var(--line); font-weight: 700; font-size: 15px; color: var(--text); }
+.ep-paye { width: 110px; padding: 3px 6px; text-align: right; }
+.ep-amount { text-align: right; }
+.ep-small { font-size: 12.5px; }
+.ep-err { color: var(--bad-fg); font-size: 12.5px; font-weight: 600; }
+@media (max-width: 900px) {
+  .ep { padding: 12px 14px 16px; }
+  .ep-grid { grid-template-columns: 1fr; }
+  .ep-sum { position: static; }
+  .ep-two { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,41 @@
+/* The written guides (/help). A reading page: one column at a comfortable line length, one heading level,
+   body-sized text, numbered steps, button names in bold. No coloured bands, panels or capital-letter labels. */
+.guide-page { max-width: 760px; }
+.guide-page p { margin: 0 0 12px; line-height: 1.65; }
+
+.guide-toc { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
+.guide-toc a { color: var(--brand); text-decoration: none; }
+.guide-toc a:hover { text-decoration: underline; }
+
+.guide-section { padding: 18px 0 6px; scroll-margin-top: 76px; }
+.guide-section + .guide-section { border-top: 1px solid var(--line-soft); }
+.guide-section h2 { font-size: 16px; margin-bottom: 10px; }
+
+.guide-steps, .guide-list { margin: 0 0 14px; padding-left: 22px; line-height: 1.65; }
+.guide-steps li, .guide-list li { margin-bottom: 6px; padding-left: 4px; }
+.guide-steps li::marker { color: var(--text-mid); font-weight: 600; }
+
+/* a button's name, then what it does */
+.guide-buttons { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 8px 18px; margin: 0 0 14px; line-height: 1.6; }
+.guide-buttons dt { font-weight: 650; color: var(--ink); }
+.guide-buttons dd { margin: 0; min-width: 0; }
+
+.guide-note { padding: 2px 0 2px 12px; border-left: 3px solid var(--line); }
+.guide-note.tip { border-left-color: var(--brand); }
+.guide-note.careful { border-left-color: var(--warn-bd); }
+.guide-note-kind { font-weight: 650; color: var(--ink); }
+
+.guide-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; margin-top: 8px; border-top: 1px solid var(--line-soft); }
+
+/* the index: the areas side by side where there's room, so the whole list fits on one screen */
+.guide-areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px 28px; }
+.guide-areas h2 { font-size: 15px; margin-bottom: 4px; }
+.guide-index { list-style: none; margin: 0; padding: 0; }
+.guide-index li { border-bottom: 1px solid var(--line-soft); }
+.guide-index a { display: block; padding: 9px 0; color: var(--brand); font-weight: 600; text-decoration: none; }
+.guide-index a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .guide-buttons { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .guide-buttons dd { margin-bottom: 8px; }
+}

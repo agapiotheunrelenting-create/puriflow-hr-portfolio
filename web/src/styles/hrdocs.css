@@ -1,0 +1,14 @@
+/* HR forms: people picked for a form, the duties editor, the HR documents list */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-soft); font-size: 13px; color: var(--text); max-width: 100%; }
+.chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-x { margin-right: -6px; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 0; background: transparent; color: var(--text-dim); cursor: pointer; padding: 0; }
+.chip-x:hover { background: var(--bad-bg); color: var(--bad-fg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.duty-item { display: flex; gap: 6px; align-items: flex-start; }
+.duty-item .textarea, .duty-item .input { flex: 1; min-width: 0; }
+.duty-num { width: 22px; flex: none; padding-top: 9px; text-align: right; color: var(--text-dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+.form-pick { display: grid; gap: 6px; }
+.form-pick-item { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.form-pick-item:hover, .form-pick-item.on { border-color: var(--brand); background: var(--brand-softer); }
+.form-pick-item .code { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 12.5px; }
+.area-text { flex: 1; min-width: 0; min-height: 42px; field-sizing: content; resize: vertical; }

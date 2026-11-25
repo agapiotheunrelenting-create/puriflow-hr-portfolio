@@ -1,0 +1,98 @@
+/* Christmas in the Academy (the owner, 5 Nov 2026), on from 5 November to 26 December (shared/season.ts). It is
+   Puriflow Ops v204's Christmas look with Ops' colours and sizes, as in HR (the owner: "reference Puriflow Ops … apply
+   the exact same themings, dimensions and widths"), on top of whichever of the six looks the learner chose:
+     the menu — red marks where you are (a deep cranberry entry, a red edge, white words, a gold icon), pine green
+                answers the pointer and the press; the pack's garland along its top edge and its snow at the foot of
+                the list (season.tsx); on a phone the tab bar's marker is the red;
+     the page — a restrained pine green on what answers a press (the focus ring, a plain button under the pointer),
+                the red, gold and green as a thin line under the top bar. Primary buttons keep the look's own colour;
+     Home — the Cross banner, filling the banner edge to edge.
+   Sign-in and sign-up keep their usual look, as in Ops; lessons and games keep theirs. */
+
+:root[data-season="christmas"] {
+  /* Ops' XMAS_NAV, for the dark menus (Clear Water, Midnight Tide, Technology, Coast, Copper) */
+  --xmas-nav-bg: #5b1f2d; --xmas-nav-bar: #e4505c; --xmas-nav-icon: #f2c66d;
+  --xmas-nav-hover: rgba(52, 160, 103, 0.2); --xmas-nav-press: rgba(52, 160, 103, 0.32); --xmas-nav-hover-fg: #ffffff;
+  --xmas-nav-hover-icon: #8edcb0;
+  /* Ops' XMAS_UI, light */
+  --xmas-green: #1f7a4d; --xmas-tint: #eaf6ef; --xmas-green-text: #1f6b43; --xmas-red: #c42f3f; --xmas-gold: #b8892e;
+  --xmas-ring: rgba(31, 122, 77, 0.22); --xmas-line-opacity: 0.7;
+  --focus: var(--xmas-green);
+}
+/* the dark looks take Ops' dark set */
+:root[data-season="christmas"][data-theme="midnight"], :root[data-season="christmas"][data-theme="tech"], :root[data-season="christmas"][data-theme="copper"] {
+  --xmas-green: #5cc98a; --xmas-tint: #14382b; --xmas-green-text: #a9e5c2; --xmas-red: #f06a72; --xmas-gold: #e9c46a;
+  --xmas-ring: rgba(92, 201, 138, 0.26); --xmas-line-opacity: 0.8;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season="christmas"]:not([data-theme]) {
+    --xmas-green: #5cc98a; --xmas-tint: #14382b; --xmas-green-text: #a9e5c2; --xmas-red: #f06a72; --xmas-gold: #e9c46a;
+    --xmas-ring: rgba(92, 201, 138, 0.26); --xmas-line-opacity: 0.8;
+  }
+}
+/* Nature's menu is a light parchment: the green answers on it in Ops' light set, the words keep their own colour */
+:root[data-season="christmas"][data-theme="nature"] {
+  --xmas-nav-hover: rgba(31, 122, 77, 0.12); --xmas-nav-press: rgba(31, 122, 77, 0.2); --xmas-nav-hover-fg: var(--side-fg);
+  --xmas-nav-hover-icon: #1f7a4d;
+}
+
+/* ── The page: what answers a press ── */
+:root[data-season="christmas"] .btn:is(.ghost, .quiet, .soft):not([disabled]):hover {
+  border-color: var(--xmas-green); color: var(--xmas-green-text); background: var(--xmas-tint);
+}
+:root[data-season="christmas"] .btn:not(.ghost):not(.quiet):not(.soft):not(.light):not([disabled]):hover { box-shadow: 0 0 0 3px var(--xmas-ring); }
+:root[data-season="christmas"] .btn:not([disabled]):active { box-shadow: 0 0 0 3px var(--xmas-ring); }
+:root[data-season="christmas"] .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+  opacity: var(--xmas-line-opacity);
+}
+
+/* ── The menu ── */
+/* phone tab bar: the marker of where you are in the Christmas red */
+:root[data-season="christmas"] .tabbar a.active::before { background: var(--xmas-red); }
+@media (min-width: 1024px) {
+  :root[data-season="christmas"] .sidebar a:not(.active):hover { background: var(--xmas-nav-hover); color: var(--xmas-nav-hover-fg); }
+  :root[data-season="christmas"] .sidebar a:not(.active):hover svg { color: var(--xmas-nav-hover-icon); }
+  :root[data-season="christmas"] .sidebar a:not(.active):active { background: var(--xmas-nav-press); }
+  :root[data-season="christmas"] .sidebar a.active { background: var(--xmas-nav-bg); color: #fff; box-shadow: inset 3px 0 0 var(--xmas-nav-bar); }
+  :root[data-season="christmas"] .sidebar a.active:hover { filter: brightness(1.08); }
+  :root[data-season="christmas"] .sidebar a.active svg { color: var(--xmas-nav-icon); }
+}
+/* the garland: exactly half its pixels (476 × 40 at 238 × 20), flush with the menu's top edge */
+.xmas-menu-top { margin: -22px -14px 0; height: 20px; flex-shrink: 0; overflow: hidden; pointer-events: none; display: flex; justify-content: center; }
+.xmas-menu-top img { display: block; width: 238px; height: 20px; max-width: none; flex-shrink: 0; }
+/* the snow: only its bottom 78 px (the picture's top 58% is clear canvas), at the foot of the menu, shown by
+   SeasonMenuFoot only when all of it fits below the last entry */
+.xmas-menu-foot { margin: auto -14px -22px; height: 78px; flex-shrink: 0; overflow: hidden; pointer-events: none; display: flex; justify-content: center; }
+.xmas-menu-foot img { display: block; width: 238px; height: 180px; max-width: none; flex-shrink: 0; margin-top: -102px; }
+/* the snow is drawn for a dark menu: Nature's parchment menu has its own vines down the side, so only the garland */
+:root[data-theme="nature"] .xmas-menu-foot { display: none; }
+
+/* ── Home: the Cross banner, filling the banner edge to edge at its own shape (the owner: "the image needs to go
+   all the way … fill the whole space"): never cut, stretched or squashed, and no backdrop beside it ── */
+.xmas-greeting { margin-bottom: 14px; }
+.xmas-frame {
+  overflow: hidden; border-radius: 16px; aspect-ratio: 2000 / 667;
+  border: 1px solid rgba(16, 48, 90, 0.1); box-shadow: 0 10px 28px rgba(8, 24, 44, 0.22);
+}
+.xmas-frame img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+@media (max-width: 599px) { .xmas-frame { border-radius: 12px; } }
+/* under the picture, never on it: where Ops puts the greetings' controls */
+.xmas-controls { display: flex; justify-content: flex-end; margin-top: 6px; }
+.xmas-ctl {
+  width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  cursor: pointer; background: var(--surface); color: var(--text-mid); border: 1px solid var(--line);
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.xmas-ctl:hover { border-color: var(--xmas-green); color: var(--xmas-green-text); background: var(--xmas-tint); }
+@media (max-width: 640px) { .xmas-ctl { width: 26px; height: 26px; } }
+@keyframes xmas-in { from { opacity: 0; } to { opacity: 1; } }
+.xmas-in { animation: xmas-in 320ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .xmas-in { animation: none; } }
+@media print { .xmas-greeting { display: none; } }
+/* the night looks: the frame's edge as Ops draws it by night */
+:root:is([data-theme="midnight"], [data-theme="tech"], [data-theme="copper"]) .xmas-frame { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .xmas-frame { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+}

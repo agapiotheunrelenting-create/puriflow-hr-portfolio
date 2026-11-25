@@ -1,0 +1,31 @@
+/* Watching a test while it runs (the owner, 19 Oct 2026). */
+.live { display: flex; flex-direction: column; }
+.live-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.live-timer { display: inline-flex; align-items: center; gap: 7px; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); padding: 4px 14px; border-radius: 9px; background: var(--brand-soft); }
+.live-timer.low { background: var(--bad-bg); color: var(--bad-fg); }
+.live-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.live-chips .badge { display: inline-flex; align-items: center; gap: 5px; }
+.live-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.live-nav .qgrid { grid-template-columns: repeat(5, 1fr); }
+.live-nav .qbtn.here::before { content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--leaf, #2e9d5b); }
+.live-q { min-height: 320px; }
+.live-q .choice { cursor: default; }
+.live-text { white-space: pre-wrap; line-height: 1.6; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); min-height: 120px; color: var(--ink); }
+.live-rank { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.live-side { gap: 14px; }
+.live-feed { max-height: 420px; overflow: auto; display: grid; gap: 4px; }
+.live-ev { display: grid; grid-template-columns: 44px 8px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 12.5px; }
+.live-ev .badge { margin-left: 6px; }
+.live-ev .sev { width: 8px; height: 8px; border-radius: 50%; background: var(--line); align-self: center; }
+.live-ev .sev.major { background: var(--bad-fg); }
+.live-ev .sev.minor { background: var(--warn-fg); }
+.chip-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text-mid); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.chip-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+@media (max-width: 1180px) {
+  .live-grid { grid-template-columns: 200px minmax(0, 1fr); }
+  .live-side { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .live-grid { grid-template-columns: 1fr; }
+  .live-nav .qgrid { grid-template-columns: repeat(8, 1fr); }
+}

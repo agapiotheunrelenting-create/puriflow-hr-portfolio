@@ -1,0 +1,26 @@
+/* Interview questions on paper (the owner, 21 Oct 2026): A4, black on white, one section per page. */
+.is { max-width: 900px; }
+.is-page { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; margin-bottom: 18px; }
+.is-head { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 16px; }
+.is-head h1 { font-size: 20px; margin: 0 0 2px; }
+.is-q { padding: 10px 0 14px; border-bottom: 1px solid var(--line-soft); break-inside: avoid; }
+.is-q:last-child { border-bottom: 0; }
+.is-q-head { line-height: 1.5; margin-bottom: 8px; }
+.is-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-mid); font-size: 13px; }
+.is-options { margin: 6px 0; padding-left: 22px; display: grid; gap: 4px; }
+.is-part { display: flex; align-items: baseline; gap: 10px; margin: 10px 0; }
+.is-blank { flex: 1; max-width: 260px; border-bottom: 1px solid var(--ink); height: 1.2em; }
+.is-lines div { border-bottom: 1px dotted var(--text-dim, #999); height: 28px; }
+.is-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0; }
+.is-table th, .is-table td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
+.is-table th { background: var(--surface-2); font-weight: 600; }
+.is-answers td:first-child { width: 34%; }
+@media print {
+  html, body, .main, .content { background: #fff !important; }
+  .is { max-width: none; padding: 0; }
+  .is-page { border: 0; border-radius: 0; padding: 0; margin: 0; break-after: page; background: #fff; color: #000; }
+  .is-page:last-child { break-after: auto; }
+  .is-head { border-color: #000; }
+  .is-table th { background: #eee; }
+  .is-table th, .is-table td { border-color: #888; }
+}

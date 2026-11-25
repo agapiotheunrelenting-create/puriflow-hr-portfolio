@@ -1,0 +1,191 @@
+/* AI platform: AI Features page, candidate AI insights, document AI status, advert workflow.
+   Uses the shared tokens only, so light and dark mode both work. */
+
+/* Status */
+.ai-status { display: flex; gap: 14px; align-items: flex-start; }
+.ai-orb { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; border: 1px solid; }
+.ai-orb.on { color: var(--good-fg); background: var(--good-bg); border-color: var(--good-bd); }
+.ai-orb.off { color: var(--warn-fg); background: var(--warn-bg); border-color: var(--warn-bd); }
+.ai-orb.bad { color: var(--bad-fg); background: var(--bad-bg); border-color: var(--bad-bd); }
+.ai-status h2 { font-size: 18px; }
+.ai-kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ai-kv dt { color: var(--text-mid); }
+
+/* Switches (a checkbox with role="switch") */
+.switch-row { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.switch-row:first-of-type { border-top: 0; padding-top: 0; }
+.switch-row label { cursor: pointer; }
+.switch-row .dim { display: block; margin-top: 2px; }
+input.switch {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; margin: 2px 0 0;
+  width: 44px; height: 26px; border-radius: 999px; border: 1px solid var(--line); background: var(--line-soft); cursor: pointer;
+  transition: background 150ms, border-color 150ms;
+}
+input.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(6, 18, 30, 0.35); transition: transform 150ms;
+}
+input.switch:checked { background: var(--brand); border-color: var(--brand); }
+input.switch:checked::after { transform: translateX(18px); }
+input.switch:disabled { opacity: 0.55; cursor: not-allowed; }
+input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Setup guide */
+.ai-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.ai-steps li { padding-left: 4px; }
+.ai-code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 5px;
+  background: var(--surface-2); border: 1px solid var(--line-soft); color: var(--ink); overflow-wrap: anywhere;
+}
+.ai-env { display: grid; gap: 8px; margin-top: 8px; }
+.ai-env-row { display: grid; grid-template-columns: minmax(170px, auto) 1fr; gap: 4px 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 8px; }
+.ai-env-row .name { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 560px) { .ai-env-row { grid-template-columns: 1fr; } }
+.copy-mini { border: 0; background: transparent; color: var(--text-dim); cursor: pointer; padding: 3px; border-radius: 5px; display: inline-grid; place-items: center; }
+.copy-mini:hover { color: var(--brand); background: var(--brand-soft); }
+
+/* Lists with evidence */
+.ai-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ai-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ai-list li > svg { margin-top: 2px; }
+.ai-evidence { margin: 4px 0 0; padding: 3px 0 3px 10px; border-left: 3px solid var(--line); color: var(--text-mid); font-size: 12.5px; font-style: italic; overflow-wrap: anywhere; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-chip { padding: 2px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-soft); font-size: 12.5px; color: var(--text); }
+.ai-section { padding: 14px 20px; }
+.ai-section + .ai-section { border-top: 1px solid var(--line-soft); }
+.ai-section > .label { display: block; margin-bottom: 8px; }
+.ai-facts { margin: 0; display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 6px 14px; font-size: 13.5px; }
+.ai-facts dt { color: var(--text-mid); }
+.ai-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .ai-facts { grid-template-columns: 1fr; gap: 2px; } .ai-facts dd { margin-bottom: 6px; } }
+.ai-req { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 6px 0; border-top: 1px dashed var(--line-soft); }
+.ai-req:first-child { border-top: 0; }
+/* a "Not on the CV" or gap row's question to ask, under its finding */
+.ai-gapq { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; padding: 6px 4px 6px 10px; border-left: 3px solid var(--leaf); border-radius: 0 8px 8px 0; background: var(--surface-2); font-weight: 600; overflow-wrap: anywhere; }
+.ai-gapq > span { flex: 1; min-width: 0; }
+.ai-gapq .icon-btn { flex-shrink: 0; margin-top: -2px; }
+.ai-qs { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.ai-qs .why { display: block; font-size: 12.5px; color: var(--text-dim); }
+.ai-foot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--text-dim); }
+
+/* Document AI status */
+.doc-ai { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; }
+.doc-ai.t-text-good { color: var(--good-fg); }
+.doc-ai.t-text-bad { color: var(--bad-fg); }
+.doc-ai.t-text-dim { color: var(--text-dim); }
+.doc-ai.t-text-info { color: var(--info-fg); }
+.doc-ai-error { font-size: 12.5px; color: var(--bad-fg); margin-top: 2px; }
+.doc-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+@media (max-width: 520px) {
+  .doc-row { flex-wrap: wrap; padding: 10px 14px; }
+  .doc-row .doc-actions { width: 100%; justify-content: flex-end; }
+}
+
+/* Spinner */
+.spin { animation: ai-spin 1s linear infinite; }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+/* Advert workflow */
+.advert-steps { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--text-dim); }
+.advert-steps .on { color: var(--ink); font-weight: 650; }
+.advert-steps .done { color: var(--good-fg); font-weight: 600; }
+.advert-history { display: grid; gap: 8px; }
+.advert-history .row-between { padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 8px; }
+.advert-preview { white-space: pre-wrap; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 8px; padding: 12px 14px; max-height: 50vh; overflow: auto; font-size: 13.5px; overflow-wrap: anywhere; }
+.screening-suggest label { align-items: flex-start; }
+.screening-suggest .input { margin-top: 4px; }
+
+/* Usage table bits */
+.tbl tfoot td { padding: 10px 14px; border-top: 1px solid var(--line); font-weight: 650; background: var(--surface-2); }
+@media (max-width: 760px) {
+  .tbl.stackable tfoot, .tbl.stackable tfoot tr, .tbl.stackable tfoot td { display: block; width: 100%; }
+  .tbl.stackable tfoot tr { padding: 10px 14px; }
+  .tbl.stackable tfoot td { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; background: transparent; }
+  .tbl.stackable tfoot td::before { content: attr(data-label); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); text-align: left; }
+  .tbl.stackable tfoot td.primary::before { display: none; }
+}
+.err-list { list-style: none; margin: 0; padding: 0; }
+.err-list li { padding: 10px 20px; border-top: 1px solid var(--line-soft); }
+.err-list li:first-child { border-top: 0; }
+
+/* AI Features page layout: on one column the switches come straight after the status */
+@media (max-width: 1100px) {
+  .ai-layout { display: flex; flex-direction: column; gap: 16px; }
+  .ai-layout > .stack { display: contents; }
+  .ai-o1 { order: 1; } .ai-o2 { order: 2; } .ai-o3 { order: 3; } .ai-o4 { order: 4; } .ai-o5 { order: 5; } .ai-o6 { order: 6; }
+}
+.ai-env-block { display: block; }
+.ai-effort-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; align-items: center; margin-top: 8px; }
+.ai-effort-row { display: contents; }
+@media (max-width: 560px) {
+  .ai-effort-list { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ai-effort-row .dim { margin-bottom: 6px; }
+}
+/* usage rows with no calls stay short when the table is stacked on a phone */
+.ai-idle-note { display: none; }
+@media (max-width: 760px) {
+  .tbl.stackable tr.ai-idle td.num { display: none; }
+  .ai-idle-note { display: inline; }
+}
+/* card heads with actions wrap under the title on narrow cards */
+.card-head.ai-head { flex-wrap: wrap; row-gap: 8px; }
+.advert-steps > span { white-space: nowrap; }
+
+/* personnel file: one tile per section, with how many documents are filed there */
+.file-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; padding: 12px 20px; border-bottom: 1px solid var(--line-soft); }
+.file-check-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line-soft); background: var(--surface); color: var(--text-mid); font: inherit; font-size: 13px; text-align: left; cursor: pointer; min-height: 36px; }
+.file-check-item b { font-weight: 600; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.file-check-item.has { color: var(--text); }
+.file-check-item.has b { color: var(--good-fg); }
+.file-check-item > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.file-check-item small { font-size: 11.5px; color: var(--warn-fg); }
+.file-check-item:hover { border-color: var(--brand); }
+.file-check-item.on { border-color: var(--brand); background: var(--brand-softer); color: var(--text); }
+.file-check-ask { justify-self: start; align-self: center; }
+.icon-btn.is-on { color: var(--good-fg); }
+@media (max-width: 680px) { .file-check { grid-template-columns: 1fr 1fr; padding: 10px 14px; } }
+
+/* The CV check: strong in, lacks, ask about. Side by side on a wide card, stacked on a phone. */
+.cv-flags { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 18px; }
+.cv-flag-col .label { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.cv-flag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-flag { padding: 3px 10px; border-radius: 999px; font-size: 13px; line-height: 1.35; border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--text); }
+.cv-strong .cv-flag { background: var(--good-bg); border-color: var(--good-bd); }
+.cv-lacks .cv-flag { background: var(--warn-bg); border-color: var(--warn-bd); }
+.cv-ask .cv-flag { background: var(--info-bg); border-color: var(--info-bd); }
+
+/* The setup guide, folded into one line once AI is on */
+details.ai-guide > summary { cursor: pointer; list-style: none; }
+details.ai-guide > summary::-webkit-details-marker { display: none; }
+details.ai-guide > summary::after { content: "Show"; font-size: 13px; font-weight: 600; color: var(--brand); margin-left: 10px; }
+details.ai-guide[open] > summary::after { content: "Hide"; }
+details.ai-guide:not([open]) > summary { border-bottom: 0; }
+
+/* Upload: the kinds of document, then the file */
+.upload-pick { position: relative; }
+.upload-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 230px; max-height: min(60vh, 420px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 4px;
+}
+.upload-menu button {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border: 0; border-radius: 7px;
+  background: none; color: var(--text); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer;
+}
+.upload-menu button:hover, .upload-menu button:focus-visible { background: var(--brand-softer); outline: none; }
+.upload-menu button svg { color: var(--text-dim); flex-shrink: 0; }
+
+/* Add to the employee's file what the AI read from an ID, bank letter or tax document (AddToFile.tsx) */
+.add-to-file { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 8px; }
+.atf-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 8px; cursor: pointer; }
+.atf-row input { margin-top: 3px; flex-shrink: 0; }
+.atf-row > span { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.atf-row.is-warn { border-color: var(--warn-bd); background: var(--warn-bg); }
+.atf-onfile { flex-basis: 100%; font-size: 12.5px; color: var(--text-mid); }
+.atf-warn { flex-basis: 100%; font-size: 12.5px; font-weight: 600; color: var(--warn-fg); }
+
+/* CV evidence (24 Oct 2026): tabs that scroll inside themselves on a phone (the wrapper adds no width to the card),
+   and short lists under a job or scenario */
+.cv-tabs { contain: inline-size; overflow-x: auto; scrollbar-width: none; }
+.cv-tabs .seg button { white-space: nowrap; }
+.cv-duties { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; font-size: 12.5px; color: var(--text-mid); }

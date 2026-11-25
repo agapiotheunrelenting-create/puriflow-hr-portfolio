@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0D2137" />
+<title>Puriflow HR · offline</title>
+<style>
+  :root { --bg: #f4f8fa; --card: #ffffff; --ink: #13253a; --mid: #4f6377; --line: #d7e3ea; --brand: #1d6fa5; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1929; --card: #142e45; --ink: #e2eef5; --mid: #9fb3c4; --line: #26455f; --brand: #5cb4e6; color-scheme: dark; } }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; }
+  .card { max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; text-align: center; }
+  img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 22px; margin: 16px 0 8px; }
+  p { color: var(--mid); margin: 0 0 18px; }
+  button { font: 600 15px system-ui, sans-serif; color: #fff; background: var(--brand); border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="/icons/icon-192.png" alt="Puriflow HR" />
+    <h1>You're offline</h1>
+    <p>Puriflow HR needs an internet connection. HR records are never stored on this device, so nothing is lost. Check your connection and try again.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </div>
+</body>
+</html>
