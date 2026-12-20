@@ -51,6 +51,7 @@ Full record: docs/orchestrator/DECISIONS-2026-12-20.md in the Puriflow-Ops repo.
 - **OWN-20DEC-07.** The 18 Dec video is the only video.
 - **OWN-20DEC-08.** Cloudflare integration is part of the security work (SEC-01) and is never dropped. Live edge changes go through a test deployment first, with a written rollback and the owner's go.
 - **OWN-20DEC-09.** Builders and models (owner, 20 Dec): Sonnet is the builder. A session building something complex may run on Opus, at high or medium effort only. Any higher effort or model needs the owner's yes first.
+- **OWN-20DEC-10.** Reviews and debugging (owner, 20 Dec): independent reviews and debugging are done by Opus: the orchestrator itself, or read-only Opus agents it runs and checks. Never by the Sonnet that built the change.
 
 **Which source governs, in order:**
 1. The owner's newest instruction.
