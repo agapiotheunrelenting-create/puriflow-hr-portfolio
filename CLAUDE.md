@@ -50,6 +50,7 @@ Full record: docs/orchestrator/DECISIONS-2026-12-20.md in the Puriflow-Ops repo.
 - **OWN-20DEC-06.** Old sessions are not resumed. Fresh Sonnet builders do the work. A fresh read-only reviewer that did not write the change checks each candidate, and a security reviewer joins where money or permissions change.
 - **OWN-20DEC-07.** The 18 Dec video is the only video.
 - **OWN-20DEC-08.** Cloudflare integration is part of the security work (SEC-01) and is never dropped. Live edge changes go through a test deployment first, with a written rollback and the owner's go.
+- **OWN-20DEC-09.** Builders and models (owner, 20 Dec): Sonnet is the builder. A session building something complex may run on Opus, at high or medium effort only. Any higher effort or model needs the owner's yes first.
 
 **Which source governs, in order:**
 1. The owner's newest instruction.
